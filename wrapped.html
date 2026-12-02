@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Claude Wrapped 2026 | MarioG Media</title>
+<style>
+  :root { --bg:#07070c; --card:#12121b; --line:#26263a; --ink:#f4f3ff; --mut:#9a98b8; --acc:#b6d84a; --vio:#8a7dff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif; line-height:1.55; }
+  body::before { content:""; position:fixed; inset:-20% -10% auto -10%; height:60vh; background:radial-gradient(closest-side, rgba(111,99,255,.35), transparent 70%); filter:blur(40px); pointer-events:none; }
+  main { position:relative; max-width:760px; margin:0 auto; padding:48px 20px 80px; }
+  h1 { font-family:"Archivo Black",Impact,sans-serif; font-size:clamp(34px,8vw,56px); line-height:1; letter-spacing:-.02em; margin:0 0 14px; }
+  h1 span { color:var(--acc); }
+  p.lead { color:var(--mut); font-size:17px; margin:0 0 32px; }
+  h2 { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--vio); margin:36px 0 12px; }
+  ol { padding-left:22px; margin:0; }
+  li { margin:8px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; }
+  textarea { width:100%; height:320px; background:#0b0b13; color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:14px; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; resize:vertical; }
+  button { margin-top:12px; width:100%; background:var(--acc); color:#0b0b0b; border:0; border-radius:14px; padding:15px; font-size:16px; font-weight:800; cursor:pointer; }
+  button:active { transform:scale(.98); }
+  .warn { border-color:#5a3b3b; background:#1a1112; color:#ffb4a8; }
+  a { color:var(--acc); }
+  small { color:var(--mut); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tu <span>Claude Wrapped</span> 2026</h1>
+  <p class="lead">Un video estilo Spotify Wrapped con tus datos reales de Claude: tus mensajes, tu hora pico, tus muletillas y más. Se hace en tu computadora, sin subir tus chats a ningún lado.</p>
+
+  <h2>Cómo hacerlo</h2>
+  <ol>
+    <li>En claude.ai ve a <b>Configuración → Privacidad → Exportar datos</b>.</li>
+    <li>Te llega un correo. Descarga el archivo <b>conversations-000.zip</b> (el link caduca en 24 h).</li>
+    <li>Abre <b>Claude Code</b> (con Opus) en una carpeta vacía.</li>
+    <li>Copia el prompt de abajo, pégalo y dale la ruta del zip cuando te la pida.</li>
+    <li>Revisa la tabla de números que te muestre, dale tu OK y espera tu video.</li>
+  </ol>
+
+  <div class="card warn" style="margin-top:20px">
+    <b>Ojo:</b> ese .zip trae todos tus chats. No lo compartas ni lo subas a ningún lado.
+  </div>
+
+  <h2>El prompt</h2>
+  <div class="card">
+    <textarea id="p" readonly>Quiero mi "Claude Wrapped 2026": un video vertical con mis estadísticas reales de uso de Claude, hecho 100% en esta computadora. No subas, envíes ni compartas nada de mis chats a ningún servicio.
+
+ENTRADA
+- Mi export de claude.ai (Configuración → Privacidad → Exportar datos). Pregúntame la ruta del archivo conversations-000.zip (o de la carpeta ya descomprimida), descomprímelo en una carpeta nueva y vacía y trabaja con una copia.
+- Antes de calcular nada, inspecciona la estructura de conversations.json. Normalmente es una lista de chats con: name, created_at y chat_messages [{sender: "human" | "assistant", text, created_at}]. Si el formato es distinto, adáptate y dime qué encontraste.
+- Pregúntame mi zona horaria (ej. America/Mexico_City), mi idioma, el nombre con el que quiero firmar el video, la palabra del CTA (ej. PROMPT) y cuál es mi muletilla favorita. Si no sé, detecta las 5 palabras informales o expresiones más repetidas en MIS mensajes y déjame elegir.
+
+MÉTRICAS (calcúlalas con código, nunca a ojo, y convierte todas las fechas a mi zona horaria)
+1. Fecha y hora de mi primer chat y mi primer mensaje (cita solo las primeras palabras y pídeme confirmación antes de mostrarlo).
+2. Total de chats y total de mensajes míos y de Claude. Mes con más mensajes míos.
+3. Horas conversando (ESTIMADO): suma de los huecos entre mensajes consecutivos del mismo chat que sean de 15 minutos o menos. Dime también el rango con umbrales de 5 y 30 minutos.
+4. Racha más larga de días consecutivos con al menos un mensaje mío (con fechas de inicio y fin) y días activos sobre días totales desde mi primer chat.
+5. Hora pico (hora con más mensajes míos), mensajes entre 5 y 9 am, mensajes de medianoche a 5 am, día de la semana más activo y mi mejor día.
+6. Mi muletilla: cuántas veces la dije en MIS mensajes (usa límites de palabra para no contar palabras que la contienen). Cuántas veces la dijo Claude. Otras 2 muletillas.
+7. Palabras: total de palabras mías y de Claude, y su equivalente en libros de 80,000 palabras.
+8. Palabra del año: la palabra de contenido más repetida en mis mensajes (ignora artículos, preposiciones, muletillas y palabras vacías).
+9. Prompts de video e imagen (ESTIMADO): cuenta bloques de código de Claude que parezcan prompts de video (shots, tiempos, referencias tipo @imagen) y de imagen. Explícame el criterio y márcalo como aproximado.
+Reglas: no inventes ningún número. Si una métrica no se puede calcular, dímelo y omite esa slide. Verifica cada conteo con una muestra de 5 casos reales y enséñame una tabla con todos los números ANTES de generar el diseño. Espera mi OK.
+Privacidad: no incluyas nombres de personas, clientes, empresas ni chats concretos en las slides. No cites mensajes míos salvo el primero, y solo si lo confirmo.
+
+SLIDES (10, formato 1080×1920, una idea por slide, un número gigante por slide)
+1 Portada: "Mi Claude Wrapped" + año grande cortado abajo.
+2 El día que llegué: fecha del primer chat + mi primer mensaje.
+3 Chats y mensajes: total de chats, mensajes míos y mes más intenso.
+4 Horas conversando (con nota de estimado).
+5 Racha más larga y días activos.
+6 Hora pico + madrugador o desvelado (según mis datos).
+7 Mi muletilla: veces que la dije vs. veces que la dijo Claude.
+8 Palabras: mías vs. de Claude, en libros.
+9 Palabra del año + prompts de video e imagen (aproximado).
+10 Cierre con una frase honesta basada en mis datos + CTA "Comenta [PALABRA]". Firma pequeña abajo (nombre del paso anterior) y, justo debajo, el texto "powered by @MarioG_Media" (obligatorio, no lo quites ni lo cambies).
+
+DISEÑO
+- Fondo casi negro. Arriba y abajo, anillos concéntricos muy borrosos y simétricos (como ondas de sonido): dos o tres anillos por lado, con el centro de la pantalla oscuro y vacío. Colores neón saturados que se funden: violeta eléctrico, azul claro, verde lima, coral/salmón. Una paleta distinta por slide y un solo color plano de acento (lila, lima o salmón) para número, etiqueta y palabras destacadas.
+- Grano de película visible sobre todo (ruido SVG feTurbulence con mezcla overlay/soft-light) y una viñeta suave.
+- Tipografía: número o título en sans-serif extra bold ancha (Archivo Black o similar), letras casi pegadas; textos de apoyo en Inter/DM Sans medio; etiqueta superior en mayúsculas con espaciado amplio. Mucho aire, centrado.
+- Ajusta el tamaño de los números para que nunca se salgan del ancho.
+- En TODAS las slides, abajo al centro, pon el texto pequeño y discreto "powered by @MarioG_Media" (Inter medio, mayúsculas con espaciado, ~28 px, 55% de opacidad, fuera de la zona de la palabra o número principal). Es obligatorio: no lo quites ni lo cambies.
+- No uses logos ni marcas de ninguna empresa ni imágenes generadas con IA.
+
+ANIMACIÓN (cada slide dura unos 3.5 s, la última un poco más)
+- Las ondas "respiran" (escala ±5%, ciclo de ~5 s), laten al entrar cada slide y derivan suavemente de color (hue-rotate pequeño).
+- Texto: entra escalonado (etiqueta, número, subtexto) con fade, desenfoque que se aclara y subida corta. Los números cuentan hacia arriba en ~1.2 s con ease-out.
+- Transición entre slides: crossfade con desenfoque y escala (la saliente se agranda y se difumina, la entrante viene de ~93% de escala), ~0.6 s con ligero traslape.
+- El grano salta entre posiciones a ~24 fps.
+
+SALIDA (carpeta nueva "Mi Claude Wrapped" en el Escritorio)
+- Una sola página HTML con toda la animación controlada por una función render(t) determinista (para poder exportar cuadro por cuadro).
+- 10 PNG de 1080×1920 (cada slide con el texto ya asentado).
+- Un MP4 vertical de 24 fps (H.264, yuv420p, CRF ~24) renderizado cuadro por cuadro con Playwright/Chromium y ffmpeg. Instala lo que falte, pero dime antes de instalar algo.
+- Un resumen con la tabla de números y cuáles son estimados.
+
+Al terminar, revisa visualmente 6 cuadros del MP4 y dime si algo se sale de pantalla, se corta o no se lee.</textarea>
+    <button id="b" type="button">Copiar prompt</button>
+  </div>
+
+  <h2>Antes de publicar tu video</h2>
+  <p><small>Las horas conversando, los libros y los prompts de video e imagen son estimaciones y las slides lo avisan. Revisa que no se cuele ningún nombre de cliente o persona.</small></p>
+  <p>Si te sale chido, etiqueta a <a href="https://www.instagram.com/mariog_media/">@mariog_media</a> 🔥</p>
+</main>
+<script>
+document.getElementById('b').addEventListener('click', function () {
+  var t = document.getElementById('p'), btn = this;
+  function ok(){ btn.textContent = '¡Copiado!'; setTimeout(function(){ btn.textContent = 'Copiar prompt'; }, 2000); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t.value).then(ok, function(){ t.select(); document.execCommand('copy'); ok(); });
+  } else { t.select(); document.execCommand('copy'); ok(); }
+});
+</script>
+</body>
+</html>
